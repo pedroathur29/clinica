@@ -3,8 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- meta:inicio -->
 <title>NUA clínica de estética</title>
+<meta name="description" content="Estética facial e corporal em Pinheiros, São Paulo. Avaliação primeiro, plano por escrito e atendimento com hora marcada.">
 <meta name="theme-color" content="#e8f1f2">
+<link rel="canonical" href="https://pedroathur29.github.io/clinica/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="NUA">
+<meta property="og:title" content="NUA clínica de estética">
+<meta property="og:description" content="Estética facial e corporal em Pinheiros, São Paulo. Avaliação primeiro, plano por escrito e atendimento com hora marcada.">
+<meta property="og:url" content="https://pedroathur29.github.io/clinica/">
+<meta property="og:image" content="https://pedroathur29.github.io/clinica/fotos/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- meta:fim -->
+<script src="js/config.js"></script>
+<script>{const r=document.documentElement.style,c=window.SITE.cores;r.setProperty("--bg",c.fundo);r.setProperty("--bg2",c.fundoClaro);r.setProperty("--ink",c.tinta);r.setProperty("--mute",c.suave);r.setProperty("--acc",c.destaque)}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2312343b'/%3E%3Cellipse cx='16' cy='16' rx='6' ry='9' fill='none' stroke='%23e8f1f2' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preload" href="fontes/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -28,11 +44,12 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 :root{color-scheme:light;
---bg:#e8f1f2;--bg2:#f6fafa;--ink:#12343b;--mute:#47656b;--line:rgba(18,52,59,.16);--acc:#17606b;--on:#fff;
---glass:rgba(240,248,249,.66);--gb:rgba(255,255,255,.85);--sh:0 24px 60px rgba(0,0,0,.10);
+--bg:#e8f1f2;--bg2:#f6fafa;--ink:#12343b;--mute:#47656b;--acc:#17606b;--on:#fff;
+--line:color-mix(in srgb,var(--ink) 16%,transparent);--soft:color-mix(in srgb,var(--bg) 62%,var(--acc));
+--glass:color-mix(in srgb,var(--bg2) 66%,transparent);--gb:rgba(255,255,255,.85);--sh:0 24px 60px rgba(0,0,0,.10);
 --sans:'Outfit',system-ui,sans-serif;--gut:clamp(18px,4vw,64px);--out:cubic-bezier(.16,1,.3,1);--inout:cubic-bezier(.65,0,.35,1)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:#9dbcc1 var(--bg)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:color-mix(in srgb,var(--ink) 30%,var(--bg)) var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 var(--sans);overflow-x:clip}
 main{overflow-x:clip}
 ::selection{background:var(--acc);color:var(--on)}
@@ -42,6 +59,8 @@ img{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-80px;z-index:100;padding:12px 20px;border-radius:99px;background:var(--ink);color:var(--on);text-decoration:none}
+.skip:focus{top:12px}
 .wrap{padding-inline:var(--gut);max-width:1500px;margin-inline:auto}
 .sec{padding-block:clamp(80px,10vw,160px)}
 .glass{background:var(--glass);border:1px solid var(--gb);box-shadow:var(--sh);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4)}
@@ -58,18 +77,19 @@ button{font:inherit;color:inherit}
 .btn .r>span{display:block;transition:transform .45s var(--out)}
 .btn .r>span::after{content:attr(data-t);content:attr(data-t) / "";display:block}
 .btn:hover .r>span,.btn:focus-visible .r>span{transform:translateY(-50%)}
-.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(18,52,59,.4)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 40%,transparent)}
 .btn.ghost:hover{background:var(--bg2)}
 .btn svg{width:18px;height:18px}
 .lnk{background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;font-weight:400}
 
 #top{position:fixed;left:50%;top:14px;translate:-50%;width:min(calc(100% - 28px),1180px);z-index:60}
 .nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px;padding:0 10px 0 28px;border-radius:999px;transition:background .3s}
-#top.on .nav{background:rgba(240,248,249,.86)}
+#top.on .nav{background:color-mix(in srgb,var(--bg2) 86%,transparent)}
 .logo{font:500 20px/1 var(--sans);letter-spacing:.3em;text-decoration:none;padding:12px 0}
+.logo img{height:32px;width:auto}
 #menu{display:flex;gap:clamp(16px,2.2vw,34px);list-style:none;margin:0;padding:0}
 #menu a{text-decoration:none;font-size:15px;font-weight:400;padding:6px 12px;border-radius:99px;transition:background .25s}
-#menu a:hover,#menu a.cur{background:rgba(18,52,59,.08)}
+#menu a:hover,#menu a.cur{background:color-mix(in srgb,var(--ink) 8%,transparent)}
 .nav .btn{justify-self:end;height:46px;padding:0 22px;font-size:15px}
 .burger{display:none;justify-self:end;background:none;border:0;padding:10px 14px;font-weight:500;cursor:pointer}
 @media(max-width:940px){
@@ -203,7 +223,6 @@ button{font:inherit;color:inherit}
 .gal.flat .gtrack{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
 .gal.flat .gtrack figure{scroll-snap-align:center}
 .gal.flat .gtrack button{height:min(44vh,360px);max-width:80vw}
-.gnote{margin:14px auto 0;font-size:13px;text-align:center}
 
 .dep .qbox{display:grid;justify-items:center;text-align:center;gap:32px;max-width:960px;margin-inline:auto}
 .dep blockquote{margin:0;min-height:8em;display:grid;align-content:center}
@@ -232,7 +251,7 @@ details[open] .a{animation:ans .4s var(--out)}
 .cbg{position:absolute;inset:-10% 0;z-index:-1}
 .cbg img{width:100%;height:100%;object-fit:cover;transform:translateY(var(--py,0))}
 .cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
-.intro-cta,form{border-radius:44px;padding:clamp(24px,3.2vw,48px);background:rgba(240,248,249,.84);border:1px solid var(--gb);box-shadow:var(--sh);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.intro-cta,form{border-radius:44px;padding:clamp(24px,3.2vw,48px);background:color-mix(in srgb,var(--bg2) 84%,transparent);border:1px solid var(--gb);box-shadow:var(--sh);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
 .cta .lead{margin-top:20px;color:var(--ink)}
 .wa{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:30px}
 .wa p{margin:0;font-size:14px}
@@ -243,7 +262,7 @@ input,select,textarea{width:100%;background:#fff;border:1px solid var(--line);bo
 textarea{min-height:92px;resize:vertical}
 input[aria-invalid],textarea[aria-invalid]{border-color:#a0301c}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
-input::placeholder,textarea::placeholder{color:#5b7378}
+input::placeholder,textarea::placeholder{color:var(--mute)}
 .ck{display:flex;gap:12px;align-items:flex-start;font-size:13px;line-height:1.5}
 .ck input{width:18px;height:18px;flex:none;margin-top:2px;accent-color:var(--acc)}
 .err{color:#a0301c;margin:0;min-height:1em;font-size:14px}
@@ -259,16 +278,16 @@ form.sent .ok{display:block;grid-column:1/-1;animation:ans .5s var(--out)}
 @media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}.intro-cta,form{border-radius:32px}}
 form>*,form input,form select,form textarea{min-width:0;max-width:100%}
 
-footer{padding-block:clamp(64px,7vw,110px) 96px;background:var(--ink);color:#e8f1f2;border-radius:clamp(32px,5vw,72px) clamp(32px,5vw,72px) 0 0}
+footer{padding-block:clamp(64px,7vw,110px) 96px;background:var(--ink);color:var(--bg);border-radius:clamp(32px,5vw,72px) clamp(32px,5vw,72px) 0 0}
 .fgrid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px}
-.fgrid h3{font-size:14px;font-weight:500;margin:0 0 14px;color:#a9c9ce}
+.fgrid h3{font-size:14px;font-weight:500;margin:0 0 14px;color:var(--soft)}
 .fgrid ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
 .fgrid a{text-decoration:none}
 .fgrid a:hover{text-decoration:underline}
 footer :focus-visible{outline-color:#fff}
 .fgrid>div:first-child p{margin:0;font-size:15px}
 .fgrid .fb{font:400 24px/1.2 var(--sans);margin:0 0 12px}
-.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:56px;padding-top:22px;font-size:13px;color:#a9c9ce}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:56px;padding-top:22px;font-size:13px;color:var(--soft)}
 @media(max-width:820px){.fgrid{grid-template-columns:1fr 1fr}}
 
 .fab{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:8px;height:50px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--on);border:1px solid rgba(255,255,255,.5);font-weight:400;font-size:15px;text-decoration:none;transition:background .25s,opacity .25s,visibility .25s}
@@ -278,7 +297,7 @@ footer :focus-visible{outline-color:#fff}
 @media(max-width:560px){.fab span{display:none}.fab{width:52px;padding:0;justify-content:center}}
 
 dialog{padding:0;border:0;background:var(--bg2);color:var(--ink);max-width:min(1040px,94vw);width:100%;max-height:92vh;border-radius:36px;overflow:hidden}
-dialog::backdrop{background:rgba(10,32,37,.6);backdrop-filter:blur(8px)}
+dialog::backdrop{background:color-mix(in srgb,var(--ink) 62%,transparent);backdrop-filter:blur(8px)}
 dialog[open]{animation:pop .5s var(--out)}
 dialog[open]::backdrop{animation:fade .3s ease-out}
 @keyframes fade{from{opacity:0}}
@@ -310,6 +329,11 @@ html.vt-out::view-transition-group(*){animation-duration:.36s}
 .dact{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-top:28px}
 @media(max-width:760px){.dg{grid-template-columns:1fr;grid-template-rows:none;overflow:auto}.dg .ph{min-height:240px}.dbody{overflow:visible}}
 #lb{max-width:96vw}
+#priv{max-width:min(720px,94vw)}
+#priv .dbody{max-height:92vh;padding-top:56px}
+#priv h3{margin-bottom:12px}
+#priv p{margin:0 0 8px;color:var(--mute);font-size:16px}
+#priv a,.legal .lnk{color:inherit}
 #lbph{height:min(74vh,800px);background:var(--ink)}
 #lbph img{width:100%;height:100%;object-fit:contain;animation:fade .4s ease-out}
 #lb .bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center;padding:18px 24px}
@@ -344,10 +368,11 @@ footer li a{display:inline-block;padding:9px 0}
 </style>
 </head>
 <body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
 <header id="top">
  <nav class="nav glass" aria-label="Principal">
-  <a class="logo" href="#inicio" aria-label="NUA, início">NUA</a>
+  <a class="logo" id="logo" href="#inicio" aria-label="NUA, início">NUA</a>
   <ul id="menu">
    <li><a href="#clinica">A clínica</a></li>
    <li><a href="#tratamentos">Tratamentos</a></li>
@@ -360,11 +385,11 @@ footer li a{display:inline-block;padding:9px 0}
  </nav>
 </header>
 
-<main>
+<main id="conteudo">
 <section class="hero" id="inicio">
- <div class="hmedia"><img class="hin" src="fotos/hero-1200.webp" srcset="fotos/hero-800.webp 800w, fotos/hero-1200.webp 1200w, fotos/hero-1600.webp 1600w" sizes="(max-width:860px) 100vw, 52vw" width="1600" height="2400" alt="Rosto de mulher com pele natural, em luz suave" fetchpriority="high"></div>
+ <div class="hmedia"><!-- hero:inicio --><img class="hin" src="fotos/hero-1200.webp" srcset="fotos/hero-800.webp 800w, fotos/hero-1200.webp 1200w, fotos/hero-1600.webp 1600w" sizes="(max-width:860px) 100vw, 52vw" width="1600" height="2400" alt="Rosto de mulher com pele natural, em luz suave" fetchpriority="high"><!-- hero:fim --></div>
  <div class="hcopy">
-  <h1 class="hl"><span class="ln"><span>A sua pele,</span></span><span class="ln"><span>sem excesso.</span></span></h1>
+  <h1 class="hl"><span class="ln"><span>A sua pele,</span></span> <span class="ln"><span>sem excesso.</span></span></h1>
   <div class="hside">
    <p>Clínica de estética facial e corporal em Pinheiros, São Paulo. Cada tratamento começa por uma conversa e termina num plano feito para você, com tecnologia atual, tempo de sobra e nenhuma pressa em vender o que você não precisa.</p>
    <div class="hcta">
@@ -378,7 +403,7 @@ footer li a{display:inline-block;padding:9px 0}
 
 <section class="sec intro" id="clinica">
  <div class="wrap">
-  <h2 class="manifesto" id="manif">A NUA nasceu de uma ideia simples: tratar a pele como ela é, <span class="a">valorizando o que já existe</span> em vez de transformar quem você é.</h2>
+  <h2 class="manifesto" id="manif">A NUA nasceu de uma ideia simples: tratar a pele como ela é, valorizando o que já existe em vez de transformar quem você é.</h2>
   <div class="ig">
    <div class="ph"><img data-par=".12" src="fotos/serum.webp" alt="Frasco de sérum sobre pedra" loading="lazy" decoding="async"></div>
    <div>
@@ -425,7 +450,6 @@ footer li a{display:inline-block;padding:9px 0}
    <p class="lead">Uma equipe pequena, que acompanha o seu plano do começo ao fim.</p>
   </div>
   <div class="tg" id="team"></div>
-  <p class="note">Equipe fictícia criada para esta demonstração, com retratos de banco de imagens. Na versão final, entram nomes, fotos, formações e registros profissionais da clínica.</p>
  </div>
 </section>
 
@@ -435,8 +459,7 @@ footer li a{display:inline-block;padding:9px 0}
    <h2 class="h2">Um espaço pensado para você desacelerar</h2>
    <p class="lead">Toque em qualquer foto para ver o ambiente em tela cheia.</p>
   </div>
-  <div class="gtrack" id="rail" aria-label="Galeria do ambiente"></div>
-  <div class="wrap"><p class="note gnote">Fotos de banco de imagens (Unsplash). Na versão final, entram as fotografias do espaço da clínica.</p></div>
+  <div class="gtrack" id="rail" role="group" aria-label="Galeria do ambiente"></div>
  </div>
 </section>
 
@@ -444,7 +467,6 @@ footer li a{display:inline-block;padding:9px 0}
  <div class="wrap">
   <div class="sh">
    <h2 class="h2">Como as pessoas descrevem a experiência</h2>
-   <p class="lead">Depoimentos fictícios, escritos apenas para esta demonstração. Não são de clientes da clínica.</p>
   </div>
   <div class="qbox">
    <blockquote id="quote" aria-live="polite"></blockquote>
@@ -453,7 +475,7 @@ footer li a{display:inline-block;padding:9px 0}
   <div class="avalie">
     <h3 id="av-t">Já passou pela NUA? Avalie a sua experiência</h3>
     <div class="pr" id="rate" role="radiogroup" aria-labelledby="av-t"></div>
-    <p class="note" id="av-n" aria-live="polite">Demonstração: a nota não é salva.</p>
+    <p class="note" id="av-n" aria-live="polite">A nota não é salva.</p>
     <a class="lnk" id="av-wa" target="_blank" rel="noopener" hidden>Enviar esta nota pelo WhatsApp</a>
    </div>
   </div>
@@ -476,10 +498,10 @@ footer li a{display:inline-block;padding:9px 0}
    <h2 class="h2">Comece pela avaliação.</h2>
    <p class="lead">Conte um pouco sobre o que você procura. A equipe responde pelo WhatsApp com os horários disponíveis para a sua primeira consulta.</p>
    <div class="wa">
-    <a class="btn wa-link" href="#" target="_blank" rel="noopener" data-msg="Olá! Vim pelo site da NUA e gostaria de agendar uma avaliação.">
+    <a class="btn wa-link" href="https://wa.me/" target="_blank" rel="noopener" data-msg="agendar">
      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span class="r"><span data-t="Conversar no WhatsApp">Conversar no WhatsApp</span></span>
     </a>
-    <p>(11) 95555-0123, número demonstrativo</p>
+    <p id="wa-num"></p>
    </div>
   </div>
   <form id="form" novalidate>
@@ -489,14 +511,14 @@ footer li a{display:inline-block;padding:9px 0}
    <label>Melhor período<select id="f-per" name="periodo"><option>Manhã</option><option>Tarde</option><option>Noite</option><option>Sábado</option></select></label>
    <label>Já é cliente?<select id="f-cli" name="cliente"><option>Primeira vez</option><option>Já sou cliente</option></select></label>
    <label class="full">Mensagem (opcional)<textarea id="f-msg" name="mensagem" placeholder="Conte o que você gostaria de tratar ou tirar dúvidas."></textarea></label>
-   <label class="ck full"><input type="checkbox" id="f-ok" required> Entendo que este formulário é demonstrativo: nenhum dado é armazenado, e a mensagem é aberta no meu próprio WhatsApp.</label>
+   <label class="ck full"><input type="checkbox" id="f-ok" required><span>Li e concordo com a <button type="button" class="lnk" data-open="priv">Política de Privacidade</button>. Entendo que a mensagem será aberta no meu WhatsApp.</span></label>
    <p class="err full" id="err" role="alert"></p>
    <button class="btn full" type="submit"><span class="r"><span data-t="Enviar pelo WhatsApp">Enviar pelo WhatsApp</span></span></button>
-   <p class="note full">Formulário de demonstração. Os dados não são enviados a nenhum servidor.</p>
+   <p class="note full">Seus dados não são armazenados. <button type="button" class="lnk" data-open="priv">Política de Privacidade</button></p>
    <div class="ok" id="ok">
     <h3>A sua mensagem está pronta.</h3>
     <p id="okt">Toque no botão abaixo para abrir o WhatsApp com o texto preenchido.</p>
-    <div class="acts"><a class="btn" id="okwa" href="#" target="_blank" rel="noopener"><span class="r"><span data-t="Abrir no WhatsApp">Abrir no WhatsApp</span></span></a><button type="button" class="lnk" id="again">Preencher de novo</button></div>
+    <div class="acts"><a class="btn" id="okwa" href="https://wa.me/" target="_blank" rel="noopener"><span class="r"><span data-t="Abrir no WhatsApp">Abrir no WhatsApp</span></span></a><button type="button" class="lnk" id="again">Preencher de novo</button></div>
    </div>
   </form>
  </div>
@@ -505,102 +527,80 @@ footer li a{display:inline-block;padding:9px 0}
 
 <footer>
  <div class="wrap">
-  <div class="fgrid">
-   <div>
-    <p class="fb">NUA Clínica de Estética</p>
-    <p>Estética facial e corporal.<br>Atendimento com hora marcada.</p>
-   </div>
-   <div>
-    <h3>Navegue</h3>
-    <ul><li><a href="#clinica">A clínica</a></li><li><a href="#tratamentos">Tratamentos</a></li><li><a href="#equipe">Equipe</a></li><li><a href="#ambiente">Ambiente</a></li><li><a href="#duvidas">Perguntas frequentes</a></li><li><a href="#agendar">Agendamento</a></li></ul>
-   </div>
-   <div>
-    <h3>Visite</h3>
-    <ul><li>Rua das Amoreiras, 210<br>Pinheiros, São Paulo, SP</li><li>Segunda a sexta, das 9h às 20h</li><li>Sábado, das 9h às 14h</li></ul>
-   </div>
-   <div>
-    <h3>Fale com a gente</h3>
-    <ul><li><a class="wa-link" href="#" target="_blank" rel="noopener" data-msg="Olá! Vim pelo site da NUA e tenho uma dúvida.">WhatsApp (11) 95555-0123</a></li><li>contato@nua.exemplo</li><li>@nua.clinica</li></ul>
-   </div>
-  </div>
-  <div class="legal">
-   <span>© 2026 NUA Clínica de Estética. Marca fictícia criada para demonstração.</span>
-   <span>Endereço, contatos, CNPJ e responsável técnico são ilustrativos. Fotos: Unsplash.</span>
-  </div>
+  <div class="fgrid" id="rodape"></div>
+  <div class="legal" id="legal"></div>
  </div>
- </footer>
+</footer>
 
-<a class="fab wa-link" href="#" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp" data-msg="Olá! Vim pelo site da NUA e gostaria de mais informações.">
+<a class="fab wa-link" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp" data-msg="geral">
  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>WhatsApp</span>
 </a>
 
-<dialog id="dlg" aria-labelledby="dt"><button class="x" data-close>Fechar</button><div class="dg"><div class="ph" id="dph"></div><div class="dbody" id="dbody"></div></div></dialog>
-<dialog id="lb" aria-label="Galeria ampliada"><button class="x" data-close>Fechar</button><div class="ph" id="lbph"></div><div class="bar"><div><b id="lbt"></b><small id="lbd"></small></div><div class="gctl"><span class="meta" id="lbc"></span><button id="lprev" type="button">Anterior</button><button id="lnext" type="button">Próxima</button></div></div></dialog>
+<dialog id="dlg" aria-labelledby="dt"><button type="button" class="x" data-close>Fechar</button><div class="dg"><div class="ph" id="dph"></div><div class="dbody" id="dbody"></div></div></dialog>
+<dialog id="lb" aria-label="Galeria ampliada"><button type="button" class="x" data-close>Fechar</button><div class="ph" id="lbph"></div><div class="bar"><div><b id="lbt"></b><small id="lbd"></small></div><div class="gctl"><span class="meta" id="lbc"></span><button id="lprev" type="button">Anterior</button><button id="lnext" type="button">Próxima</button></div></div></dialog>
+<dialog id="priv" aria-labelledby="pt"><button type="button" class="x" data-close>Fechar</button><div class="dbody">
+ <h3 id="pt">Política de Privacidade</h3>
+ <p>Esta página explica, em linguagem simples, como o site de <span data-cfg="clinica.nomeCompleto"></span> trata os seus dados, conforme a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).</p>
+ <h4>O que o formulário faz</h4>
+ <p>O formulário de agendamento apenas monta uma mensagem de texto com o que você digitou (nome, interesse, melhor período e mensagem) e abre o seu WhatsApp para você enviá-la. Nenhum dado é enviado a um servidor da clínica, e nada é gravado no site, em banco de dados ou no seu navegador.</p>
+ <h4>Quando os dados saem do seu aparelho</h4>
+ <p>Somente quando você toca em enviar no WhatsApp. A partir daí, a conversa segue a política do próprio WhatsApp, e a clínica usa as informações apenas para responder ao seu contato e organizar o agendamento.</p>
+ <h4>Cookies e rastreamento</h4>
+ <p>O site não usa cookies, anúncios nem ferramentas de análise. O serviço de hospedagem pode registrar dados técnicos de acesso, como o endereço IP, por motivos de segurança e funcionamento.</p>
+ <h4>Seus direitos</h4>
+ <p>Você pode pedir confirmação, acesso, correção ou exclusão dos dados que tenha enviado à clínica, entre outros direitos do art. 18 da LGPD, escrevendo para <span data-cfg="contato.email"></span> ou pelo WhatsApp.</p>
+</div></dialog>
 
 <script>
 {
-const WA='5511955550123';
-const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
-
-/* fotos (Unsplash, licença gratuita) */
-const src=n=>`fotos/${n}.webp`;
-const pic=(n,alt='',cls='')=>`<img${cls?` class="${cls}"`:''} src="${src(n)}" alt="${alt}" loading="lazy" decoding="async">`;
-
-/* dados */
-const CATS=['Todos','Rosto','Injetáveis','Tecnologias','Corpo'];
-const T=[
- {n:'Limpeza de pele profunda',c:'Rosto',d:'75 min',s:'Mensal, conforme avaliação',i:'limpeza',r:'Higienização, extração cuidadosa e hidratação para uma pele mais limpa e confortável.',how:['Análise da pele e escolha dos ativos','Higienização, esfoliação e emoliência','Extração e máscara calmante','Hidratação e proteção solar'],ind:['Pele oleosa, mista ou com cravos','Manutenção entre outros protocolos'],care:['Evitar sol direto por 48 h','Não usar ácidos por 2 dias']},
- {n:'Peeling químico superficial',c:'Rosto',d:'40 min',s:'Série definida na avaliação',i:'peeling',r:'Renovação controlada das camadas superficiais da pele com ácidos escolhidos para o seu caso.',how:['Avaliação do fototipo e do histórico','Preparo da pele','Aplicação do ácido com tempo controlado','Neutralização e calmante'],ind:['Textura irregular','Manchas superficiais','Oleosidade'],care:['Filtro solar rigoroso','Descamação leve pode acontecer','Hidratação reforçada']},
- {n:'Microagulhamento',c:'Rosto',d:'60 min',s:'Série definida na avaliação',i:'micro',r:'Microperfurações controladas que estimulam a renovação natural da pele.',how:['Higienização e anestésico tópico','Aplicação com dispositivo estéril','Máscara calmante','Orientações de pós'],ind:['Textura e poros','Marcas de acne','Viço da pele'],care:['Vermelhidão por 24 a 48 h','Evitar maquiagem no primeiro dia','Sem sol e sem academia por 48 h']},
- {n:'Toxina botulínica',c:'Injetáveis',d:'30 min',s:'Reavaliação periódica',i:'toxina',r:'Suavização de linhas de expressão com doses planejadas para preservar a naturalidade dos movimentos.',how:['Consulta e análise da mímica facial','Marcação dos pontos','Aplicação com agulhas finas','Retorno para revisão'],ind:['Linhas de expressão na testa e ao redor dos olhos','Prevenção, conforme avaliação'],care:['Não deitar por 4 h','Evitar exercícios intensos no dia','Não massagear a região']},
- {n:'Preenchimento com ácido hialurônico',c:'Injetáveis',d:'60 min',s:'Reavaliação periódica',i:'preench',r:'Reposição de volume e contorno com técnica conservadora e planejamento por etapas.',how:['Análise das proporções do rosto','Plano e consentimento por escrito','Aplicação com cânula ou agulha','Revisão após alguns dias'],ind:['Lábios, olheiras, mandíbula e malar','Perda de volume e contorno'],care:['Inchaço leve pode ocorrer','Compressas frias se orientado','Evitar calor intenso por 48 h']},
- {n:'Bioestimulador de colágeno',c:'Injetáveis',d:'50 min',s:'Série definida na avaliação',i:'bio',r:'Estímulo gradual à produção de colágeno para firmeza, com resposta progressiva ao longo das semanas.',how:['Avaliação da flacidez e da qualidade da pele','Diluição e marcação','Aplicação','Massagem orientada em casa'],ind:['Flacidez leve a moderada','Rosto, pescoço e corpo'],care:['Seguir a rotina de massagem indicada','Evitar sol e calor intenso nos primeiros dias']},
- {n:'Fotorrejuvenescimento com luz pulsada',c:'Tecnologias',d:'45 min',s:'Série definida na avaliação',i:'luz',r:'Tecnologia de luz que atua em manchas e vermelhidão, sempre ajustada ao seu tipo de pele.',how:['Avaliação do fototipo','Teste em pequena área','Disparos com proteção ocular','Calmante e filtro solar'],ind:['Manchas solares','Vermelhidão difusa','Uniformização do tom'],care:['Sem sol antes e depois','Manchas podem escurecer antes de clarear']},
- {n:'Radiofrequência',c:'Tecnologias',d:'50 min',s:'Série definida na avaliação',i:'radio',r:'Aquecimento controlado das camadas profundas da pele, confortável e sem tempo de recuperação.',how:['Avaliação da região','Aplicação de gel condutor','Movimentos contínuos com controle de temperatura','Finalização'],ind:['Flacidez facial e corporal','Contorno'],care:['Hidratação e ingestão de água','Pode retomar a rotina no mesmo dia']},
- {n:'Drenagem linfática',c:'Corpo',d:'60 min',s:'Pacotes flexíveis',i:'drenagem',r:'Manobras manuais suaves e ritmadas que favorecem a sensação de leveza e o bem-estar.',how:['Conversa sobre rotina e objetivos','Manobras manuais por região','Finalização relaxante'],ind:['Sensação de inchaço','Pós-operatório quando liberado pelo médico','Bem-estar'],care:['Beber água após a sessão','Informar qualquer alteração de saúde']},
- {n:'Protocolo corporal combinado',c:'Corpo',d:'90 min',s:'Plano de 8 a 12 semanas',i:'corporal',r:'Combinação de tecnologias e terapias manuais em um plano por etapas, revisado a cada mês.',how:['Avaliação corporal e medidas','Plano combinado por escrito','Sessões com revisão mensal'],ind:['Contorno e firmeza','Quem prefere um plano completo'],care:['Alimentação e hidratação ajudam','Revisões mensais com a equipe']}
-];
-const TEAM=[
- {n:'Helena Paiva',r:'Direção clínica e injetáveis',i:'helena',t:'Conduz as avaliações faciais e os planos com injetáveis, sempre com abordagem conservadora.'},
- {n:'Marina Duarte',r:'Estética facial',i:'marina',t:'Responsável pelos protocolos de limpeza, peelings e cuidados de rotina da pele.'},
- {n:'Rafael Nogueira',r:'Tecnologias e corpo',i:'rafael',t:'Cuida dos protocolos com luz pulsada, radiofrequência e dos planos corporais.'},
- {n:'Lia Tavares',r:'Atendimento e pós-cuidado',i:'lia',t:'Organiza a agenda, envia as orientações e acompanha você depois de cada sessão.'}
-];
-const DIF=[
- ['Avaliação primeiro','Nenhum procedimento é feito na primeira visita sem conversa, análise e um plano que faça sentido para você.'],
- ['Valores combinados antes','Você recebe o plano por escrito, com etapas, intervalos e preço fechado. Sem surpresa no fim da sessão.'],
- ['Agenda sem pressa','Intervalos entre os horários para que você seja atendido no seu tempo, sem sala de espera cheia.'],
- ['Pós-cuidado acompanhado','Depois de cada sessão, a equipe acompanha como você está e responde dúvidas pelo WhatsApp.']
-];
-const GAL=[
- ['Recepção','Clara, ampla e silenciosa','recepcao'],
- ['Lavabo','Detalhes em pedra e luz quente','lavabo'],
- ['Sala de tratamento','Luz natural e vista aberta','sala'],
- ['Cabine de cuidados','Iluminação suave e controlada','cabine'],
- ['Ritual de cuidado','Dermocosméticos selecionados','produtos'],
- ['Área de descanso','Um respiro antes e depois da sessão','descanso']
-];
-const Q=[
- ['Me senti ouvida desde o primeiro minuto. Saí com um plano claro e sem nenhuma pressão para fechar pacote.','Camila R.','Cliente fictícia, avaliação facial'],
- ['O que mais gostei foi saber exatamente quanto ia pagar e o que esperar de cada etapa.','Bruno M.','Cliente fictício, protocolo corporal'],
- ['O espaço é muito calmo. Virou o meu momento do mês, e a equipe sempre manda mensagem no dia seguinte.','Fernanda L.','Cliente fictícia, limpeza de pele']
-];
-const FAQ=[
- ['A primeira consulta é paga?','A avaliação inicial é o primeiro passo de qualquer tratamento. O valor e a possibilidade de abatimento no plano são informados no agendamento.'],
- ['Posso fazer um procedimento no mesmo dia da avaliação?','Em alguns casos, sim. Mas, quando houver qualquer dúvida sobre a indicação, preferimos agendar a sessão para depois, com calma.'],
- ['Os procedimentos doem?','A maioria é bem tolerada. Quando necessário, usamos anestésico tópico e ajustamos a técnica ao seu conforto.'],
- ['Quanto tempo leva para ver resultado?','Depende do tratamento e de cada pessoa. Na avaliação, explicamos o que dá para esperar e em quanto tempo, sem promessas.'],
- ['Quais formas de pagamento vocês aceitam?','Pix, cartão de débito e crédito, com parcelamento em planos de tratamento. As condições são informadas junto com o plano.'],
- ['Como funciona o cancelamento ou a remarcação?','Pedimos aviso com 24 horas de antecedência pelo WhatsApp, para liberar o horário para outra pessoa.']
-];
-const min=d=>d.replace('min','minutos');
-const DIFI=['sala','produtos','descanso','lavabo'];
-const AR=['4/3','3/4','4/5','16/10','3/4','4/3'];
-
-/* render */
+const C=window.SITE,K=C.clinica,CT=C.contato;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fill=(t,v={})=>t.replace(/\{(\w+)\}/g,(m,k)=>v[k]??'');
+
+/* WhatsApp: número e mensagens vêm de js/config.js */
+const digits=String(CT.whatsapp).replace(/\D/g,'');
+const WA=digits.length>11&&digits.startsWith('55')?digits:'55'+digits;
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const msg=(k,v={})=>fill(C.mensagens[k],{clinica:K.nome,...v});
+const fone=digits.replace(/^55(?=\d{10,11}$)/,'').replace(/^(\d{2})(\d{4,5})(\d{4})$/,'($1) $2-$3');
+
+/* imagem com dimensões definidas e carregamento sob demanda */
+const pic=(f,alt='',cls='',w,h)=>`<img${cls?` class="${cls}"`:''} src="${esc(f)}" alt="${esc(alt)}"${w?` width="${w}" height="${h}"`:''} loading="lazy" decoding="async">`;
+const setImg=(el,o)=>{if(el.getAttribute('src')!==o.src)el.src=o.src;el.alt=o.alt??el.alt;if(o.largura){el.width=o.largura;el.height=o.altura}};
+
+/* dados da configuração, no formato usado pelo restante do script */
+const T=C.tratamentos.map(t=>({n:t.nome,c:t.categoria,d:t.duracao,s:t.sessoes,i:t.foto,th:t.miniatura,a:t.alt,r:t.resumo,how:t.comoFunciona,ind:t.indicacoes,care:t.cuidados}));
+const CATS=['Todos',...new Set(T.map(t=>t.c))];
+const TEAM=C.equipe,DIF=C.diferenciais,GAL=C.galeria,Q=C.depoimentos,FAQ=C.faq;
+const min=d=>d.replace('min','minutos');
 const btn=(t,cls='btn',attrs='')=>`<a class="${cls}" ${attrs}><span class="r"><span data-t="${t}">${t}</span></span></a>`;
+
+/* identidade, abertura, sobre e rodapé */
+document.title=C.seo.titulo;
+$('#logo').setAttribute('aria-label',K.nome+', início');
+$('#logo').innerHTML=K.logoImagem?`<img src="${esc(K.logoImagem)}" alt="" height="32">`:esc(K.logoTexto);
+const H=C.hero;
+$('.hl').innerHTML=H.titulo.map(l=>`<span class="ln"><span>${esc(l)}</span></span>`).join(' ');
+$('.hside p').textContent=H.texto;
+{const hi=$('.hin'),im=H.imagem;
+ if(hi.getAttribute('src')!==im.src){hi.src=im.src;im.srcset?hi.srcset=im.srcset:hi.removeAttribute('srcset')}
+ hi.alt=im.alt;hi.width=im.largura;hi.height=im.altura}
+{const m=$('#manif');m.textContent='';
+ C.sobre.manifesto.split('*').forEach((t,i)=>{if(!t)return;if(i%2){const sp=document.createElement('span');sp.className='a';sp.textContent=t;m.append(sp)}else m.append(t)})}
+setImg($('.ig .ph img'),C.sobre.foto);
+$('.drop img').src=C.sobre.selo;
+$('.principles').innerHTML=C.sobre.principios.map(p=>`<li><h3>${esc(p.titulo)}</h3><p>${esc(p.texto)}</p></li>`).join('');
+$('.ig .lead').textContent=C.sobre.texto;
+$('#av-t').textContent=`Já passou pela ${K.nome}? Avalie a sua experiência`;
+$('#wa-num').textContent=fone;
+$$('[data-cfg]').forEach(e=>e.textContent=e.dataset.cfg.split('.').reduce((o,k)=>o?.[k],C));
+$('#rodape').innerHTML=`<div><p class="fb">${esc(K.nomeCompleto)}</p><p>${esc(K.slogan)}</p></div>
+ <div><h3>Menu</h3><ul>${$$('#menu a').map(a=>`<li><a href="${a.getAttribute('href')}">${a.textContent}</a></li>`).join('')}</ul></div>
+ <div><h3>Visite</h3><ul><li>${C.endereco.map(esc).join('<br>')}</li>${C.horarios.map(h=>`<li>${esc(h)}</li>`).join('')}</ul></div>
+ <div><h3>Fale com a gente</h3><ul><li><a class="wa-link" href="https://wa.me/" target="_blank" rel="noopener" data-msg="duvida">WhatsApp ${fone}</a></li><li><a href="mailto:${esc(CT.email)}">${esc(CT.email)}</a></li><li>${CT.instagramUrl?`<a href="${esc(CT.instagramUrl)}" target="_blank" rel="noopener">${esc(CT.instagram)}</a>`:esc(CT.instagram)}</li></ul></div>`;
+$('#legal').innerHTML=`<span>© ${new Date().getFullYear()} ${esc(K.nomeCompleto)}</span><button type="button" class="lnk" data-open="priv">Política de Privacidade</button>${C.rodape?.aviso?`<span>${esc(C.rodape.aviso)}</span>`:''}`;
 
 /* manifesto: cada palavra acende com a rolagem */
 const manif=$('#manif');
@@ -621,16 +621,14 @@ if(!calm.matches){
 let cat='Todos';
 function drawT(){
  const list=T.map((t,k)=>({...t,k})).filter(t=>cat==='Todos'||t.c===cat);
- $('#tgrid').innerHTML=list.map((t,j)=>`<li style="--i:${j}"><button class="trow" data-k="${t.k}">${pic(t.i+'-t','','tth')}<span class="tn">${t.n}</span><span class="tm"><b>${t.c}</b>${min(t.d)}</span><span class="tv" aria-hidden="true">Ver ficha</span></button></li>`).join('');
+ $('#tgrid').innerHTML=list.map((t,j)=>`<li style="--i:${j}"><button class="trow" data-k="${t.k}" aria-haspopup="dialog">${pic(t.th,t.a,'tth',480,480)}<span class="tn">${t.n}</span><span class="tm"><b>${t.c}</b>${min(t.d)}</span><span class="tv" aria-hidden="true">Ver ficha</span></button></li>`).join('');
 }
 $('#tabs').innerHTML=CATS.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${c}">${c}<sup>${c==='Todos'?T.length:T.filter(t=>t.c===c).length}</sup></button>`).join('');
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;$$('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
  if(!canVT()){drawT();return}
  const name=()=>{$$('#tgrid .trow').forEach(t=>t.parentElement.style.viewTransitionName='t'+t.dataset.k);$('#top').style.viewTransitionName='topo'};
  name();
- const vt=document.startViewTransition(()=>{drawT();name()});
- vt.ready.catch(()=>{}); /* cliques seguidos pulam a transição anterior */
- vt.finished.finally(()=>{$$('#tgrid li').forEach(li=>li.style.viewTransitionName='');$('#top').style.viewTransitionName=''});
+ vt(()=>{drawT();name()}).finished.finally(()=>{$$('#tgrid li').forEach(li=>li.style.viewTransitionName='');$('#top').style.viewTransitionName=''});
 });
 drawT();
 
@@ -638,51 +636,54 @@ drawT();
 const dlg=$('#dlg');
 const tg=$('#tgrid');
 const canVT=()=>!!document.startViewTransition&&!calm.matches;
+/* transição de página; se outra começar antes, a anterior é pulada sem erro */
+const vt=fn=>{const t=document.startViewTransition(fn);t.ready.catch(()=>{});return t};
 let origem=null;
 function closeFicha(){
  if(!dlg.open)return;
  const img=$('#dph img');
  if(!canVT()||!dlg.classList.contains('vt')||!img||!origem?.isConnected){dlg.close();return}
  const root=document.documentElement;root.classList.add('vt-out');img.style.viewTransitionName='foto';
- const vt=document.startViewTransition(()=>{img.style.viewTransitionName='';dlg.close();origem.style.viewTransitionName='foto'});
- vt.finished.finally(()=>{origem.style.viewTransitionName='';root.classList.remove('vt-out')});
+ const tr=vt(()=>{img.style.viewTransitionName='';dlg.close();origem.style.viewTransitionName='foto'});
+ tr.finished.finally(()=>{origem.style.viewTransitionName='';root.classList.remove('vt-out')});
 }
 dlg.addEventListener('cancel',e=>{e.preventDefault();closeFicha()});
 tg.addEventListener('click',e=>{
  const b=e.target.closest('.trow');if(!b)return;const t=T[b.dataset.k];
- $('#dph').innerHTML=pic(t.i,t.n);
+ $('#dph').innerHTML=pic(t.i,t.a,'',1000,1250);
  $('#dbody').innerHTML=`<h3 id="dt">${t.n}</h3><p class="lead">${t.r}</p>
  <dl class="facts"><div><dt>Área</dt><dd>${t.c}</dd></div><div><dt>Duração</dt><dd>${min(t.d)}</dd></div><div><dt>Sessões</dt><dd>${t.s}</dd></div></dl>
  <h4>Como funciona</h4><ol class="steps">${t.how.map(x=>`<li>${x}</li>`).join('')}</ol>
  <h4>Para quem costuma ser indicado</h4><ul class="c">${t.ind.map(x=>`<li>${x}</li>`).join('')}</ul>
  <h4>Cuidados depois</h4><ul class="c">${t.care.map(x=>`<li>${x}</li>`).join('')}</ul>
  <p class="note" style="margin-top:22px">Informações gerais. A indicação depende da avaliação individual.</p>
- <div class="dact">${btn('Agendar pelo WhatsApp','btn',`target="_blank" rel="noopener" href="${wa('Olá! Gostaria de agendar uma avaliação para '+t.n+'.')}"`)}<a class="lnk" href="#agendar" data-close data-pick="${t.n}">Usar o formulário</a></div>`;
+ <div class="dact">${btn('Agendar pelo WhatsApp','btn',`target="_blank" rel="noopener" href="${wa(msg('tratamento',{tratamento:t.n}))}"`)}<a class="lnk" href="#agendar" data-close data-pick="${t.n}">Usar o formulário</a></div>`;
  origem=b.querySelector('.tth');
  const img=$('#dph img');img.loading='eager';
  if(!canVT()){dlg.classList.remove('vt');dlg.showModal();return}
  dlg.classList.add('vt');origem.style.viewTransitionName='foto';
- document.startViewTransition(()=>{origem.style.viewTransitionName='';dlg.showModal();img.style.viewTransitionName='foto'}).finished.finally(()=>img.style.viewTransitionName='');
+ vt(()=>{origem.style.viewTransitionName='';dlg.showModal();img.style.viewTransitionName='foto'}).finished.finally(()=>img.style.viewTransitionName='');
 });
 document.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(!c)return;const d=c.closest('dialog');if(d===dlg&&!c.dataset.pick)closeFicha();else d&&d.close();if(c.dataset.pick)$('#f-int').value=c.dataset.pick});
-[dlg,$('#lb')].forEach(d=>d.addEventListener('click',e=>{if(e.target!==d)return;d===dlg?closeFicha():d.close()}));
+[dlg,$('#lb'),$('#priv')].forEach(d=>d.addEventListener('click',e=>{if(e.target!==d)return;d===dlg?closeFicha():d.close()}));
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)$('#'+o.dataset.open).showModal()});
 
 /* diferenciais: a imagem fixa troca conforme o compromisso em leitura */
-$('#dstick').insertAdjacentHTML('afterbegin',DIFI.map((n,k)=>`<img src="${src(n)}" alt="" loading="lazy" decoding="async"${k?'':' class="in"'}>`).join(''));
-$('#dlist').innerHTML=DIF.map((d,k)=>`<li${k?'':' class="cur"'}>${pic(DIFI[k],'','mimg')}<h3>${d[0]}</h3><p>${d[1]}</p></li>`).join('');
+$('#dstick').insertAdjacentHTML('afterbegin',DIF.map((d,k)=>`<img src="${esc(d.foto)}" alt="${esc(d.alt)}" width="1200" height="1500" loading="lazy" decoding="async"${k?' aria-hidden="true"':' class="in"'}>`).join(''));
+$('#dlist').innerHTML=DIF.map((d,k)=>`<li${k?'':' class="cur"'}>${pic(d.foto,d.alt,'mimg',1200,900)}<h3>${esc(d.titulo)}</h3><p>${esc(d.texto)}</p></li>`).join('');
 const dimgs=$$('#dstick img'),ditems=$$('#dlist li');
-const dio=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const k=ditems.indexOf(en.target);ditems.forEach((li,j)=>li.classList.toggle('cur',j===k));dimgs.forEach((im,j)=>im.classList.toggle('in',j<=k));}),{rootMargin:'-48% 0px -48% 0px'});
+const dio=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const k=ditems.indexOf(en.target);ditems.forEach((li,j)=>li.classList.toggle('cur',j===k));dimgs.forEach((im,j)=>{im.classList.toggle('in',j<=k);im.setAttribute('aria-hidden',j!==k)})}),{rootMargin:'-48% 0px -48% 0px'});
 ditems.forEach(li=>dio.observe(li));
 
 /* equipe, dúvidas, formulário */
-$('#team').innerHTML=TEAM.map(p=>`<article class="pro"><div class="ph">${pic(p.i,'Retrato de '+p.n)}</div><h3>${p.n}</h3><p class="role">${p.r}</p><p>${p.t}</p></article>`).join('');
-$('#faq').innerHTML=FAQ.map((f,k)=>`<details ${k?'':'open'}><summary>${f[0]}<span class="pm" aria-hidden="true"></span></summary><div class="a">${f[1]}</div></details>`).join('');
+$('#team').innerHTML=TEAM.map(p=>`<article class="pro"><div class="ph">${pic(p.foto,p.alt,'',640,640)}</div><h3>${esc(p.nome)}</h3><p class="role">${esc(p.funcao)}</p><p>${esc(p.texto)}</p></article>`).join('');
+$('#faq').innerHTML=FAQ.map((f,k)=>`<details ${k?'':'open'}><summary>${esc(f.pergunta)}<span class="pm" aria-hidden="true"></span></summary><div class="a">${esc(f.resposta)}</div></details>`).join('');
 $('#f-int').innerHTML=['Ainda não sei, quero uma avaliação',...T.map(t=>t.n)].map(x=>`<option>${x}</option>`).join('');
 
 /* depoimentos: um por vez */
 let qi=0;const qel=$('#quote');
 function showQ(k,dir){qi=(k+Q.length)%Q.length;const q=Q[qi];
- const paint=()=>{qel.innerHTML=`<p>${q[0]}</p><cite><b>${q[1]}</b>${q[2]}</cite>`;$('#qc').textContent=(qi+1)+' de '+Q.length;if(dir&&!calm.matches)palavras(qel.querySelector('p'))};
+ const paint=()=>{qel.innerHTML=`<p>${esc(q.texto)}</p><cite><b>${esc(q.nome)}</b>${esc(q.detalhe)}</cite>`;$('#qc').textContent=(qi+1)+' de '+Q.length;if(dir&&!calm.matches)palavras(qel.querySelector('p'))};
  if(!dir){paint();return}
  const off=calm.matches?0:14*dir;
  qel.animate([{opacity:1,transform:'none'},{opacity:0,transform:`translateY(${-off}px)`}],{duration:220,easing:'ease-in'}).onfinish=()=>{paint();qel.animate([{opacity:0,transform:`translateY(${off}px)`},{opacity:1,transform:'none'}],{duration:200,easing:'ease-out'})};
@@ -691,9 +692,9 @@ $('#qprev').onclick=()=>showQ(qi-1,-1);$('#qnext').onclick=()=>showQ(qi+1,1);sho
 
 /* galeria horizontal + ampliação */
 const rail=$('#rail'),gal=$('#ambiente');
-rail.innerHTML=GAL.map((g,k)=>`<figure><button data-g="${k}" style="--ar:${AR[k]}" aria-label="Ampliar: ${g[0]}">${pic(g[2],g[0]+': '+g[1])}</button><figcaption><b>${g[0]}</b><span class="meta">${g[1]}</span></figcaption></figure>`).join('');
+rail.innerHTML=GAL.map((g,k)=>{const [a,b]=g.proporcao.split('/').map(Number);return `<figure><button type="button" data-g="${k}" style="--ar:${esc(g.proporcao)}" aria-label="Ampliar: ${esc(g.titulo)}">${pic(g.foto,g.alt,'',a*400,b*400)}</button><figcaption><b>${esc(g.titulo)}</b><span class="meta">${esc(g.descricao)}</span></figcaption></figure>`}).join('');
 const lb=$('#lb');let gi=0;
-const show=k=>{gi=(k+GAL.length)%GAL.length;const g=GAL[gi];$('#lbph').innerHTML=pic(g[2],g[0]+': '+g[1]);$('#lbt').textContent=g[0];$('#lbd').textContent=g[1];$('#lbc').textContent=(gi+1)+' de '+GAL.length};
+const show=k=>{gi=(k+GAL.length)%GAL.length;const g=GAL[gi];$('#lbph').innerHTML=pic(g.foto,g.alt);$('#lbt').textContent=g.titulo;$('#lbd').textContent=g.descricao;$('#lbc').textContent=(gi+1)+' de '+GAL.length};
 rail.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;show(+b.dataset.g);lb.showModal()});
 $('#lprev').onclick=()=>show(gi-1);$('#lnext').onclick=()=>show(gi+1);
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(gi+1);if(e.key==='ArrowLeft')show(gi-1)});
@@ -718,7 +719,7 @@ const fio=new IntersectionObserver(es=>{es.forEach(en=>seen[en.isIntersecting?'a
 /* texto corrido: aparece de leve quando chega à tela */
 if(!calm.matches){
  const pio=new IntersectionObserver(es=>es.filter(en=>en.isIntersecting).forEach((en,k)=>{en.target.style.transitionDelay=Math.min(k,5)*70+'ms';en.target.classList.remove('fundo');pio.unobserve(en.target)}),{rootMargin:'0px 0px -10% 0px'});
- $$('main p,main summary').forEach(el=>{if(el.closest('#quote,.hero,form,.gpin .note,details .a')||el.getBoundingClientRect().top<innerHeight)return;el.classList.add('leve','fundo');pio.observe(el)});
+ $$('main p,main summary').forEach(el=>{if(el.closest('#quote,.hero,form,details .a')||el.getBoundingClientRect().top<innerHeight)return;el.classList.add('leve','fundo');pio.observe(el)});
 }
 
 /* avaliação: port do PeekRating (React Bits). Nada é armazenado. */
@@ -749,8 +750,8 @@ if(!calm.matches){
   const g=glyphs[next-1];
   if(pop&&g&&!calm.matches)g.animate([{transform:'scale(1)'},{transform:'scale(1.3)',offset:.35},{transform:'scale(1)'}],{duration:300,easing:'cubic-bezier(.23,1,.32,1)'});
   const a=$('#av-wa');a.hidden=!next;
-  $('#av-n').textContent=next?`Sua nota: ${next} de ${n} (${labels[next-1]}). Demonstração: ela não é salva.`:'Demonstração: a nota não é salva.';
-  if(next)a.href=wa(`Olá! Quero deixar minha avaliação: ${next} de ${n} (${labels[next-1]}).`);
+  $('#av-n').textContent=next?`Sua nota: ${next} de ${n} (${labels[next-1]}). Ela não é salva.`:'A nota não é salva.';
+  if(next)a.href=wa(msg('avaliacao',{nota:next,rotulo:labels[next-1]}));
  }
  const at=(x,y)=>pointer!==null&&(y<rect.top-32||y>rect.bottom+32)?null:Math.min(n-1,Math.max(0,Math.floor((x-rect.left)/rect.width*n)));
  row.addEventListener('pointerdown',e=>{if(e.button||pointer!==null)return;root.removeAttribute('data-instant');try{row.setPointerCapture(e.pointerId)}catch{}pointer=e.pointerId;rect=row.getBoundingClientRect();setHover(at(e.clientX,e.clientY))});
@@ -771,7 +772,7 @@ if(!calm.matches){
 })();
 
 /* links de WhatsApp */
-$$('.wa-link').forEach(a=>a.href=wa(a.dataset.msg));
+$$('.wa-link').forEach(a=>a.href=wa(msg(a.dataset.msg)));
 
 /* navegação */
 const hd=$('#top'),bg=$('#burger');
@@ -821,9 +822,9 @@ form.addEventListener('submit',e=>{
  if(tel.length<10)return fail('#f-tel','Informe um WhatsApp com DDD.');
  if(!$('#f-ok').checked)return fail('#f-ok','Marque a confirmação para continuar.');
  err.textContent='';
- const msg=`Olá! Meu nome é ${nome}. Tenho interesse em: ${$('#f-int').value}. Melhor período: ${$('#f-per').value}. ${$('#f-cli').value}.`+($('#f-msg').value.trim()?` Mensagem: ${$('#f-msg').value.trim()}`:'');
- $('#okwa').href=wa(msg);
- $('#okt').textContent=`Obrigada, ${nome.split(' ')[0]}! Toque no botão para abrir o WhatsApp com a sua mensagem preenchida. Nada foi armazenado.`;
+ const extra=$('#f-msg').value.trim();
+ $('#okwa').href=wa(msg('formulario',{nome,interesse:$('#f-int').value,periodo:$('#f-per').value,cliente:$('#f-cli').value,mensagem:extra?` Mensagem: ${extra}`:''}));
+ $('#okt').textContent=`Tudo certo, ${nome.split(' ')[0]}! Toque no botão para abrir o WhatsApp com a sua mensagem preenchida. Nada foi armazenado.`;
  form.classList.add('sent');
  $('#okwa').focus();
 });
