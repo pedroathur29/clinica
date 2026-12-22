@@ -20,15 +20,15 @@ window.SITE = {
 
   /* ---------- CONTATO ---------- */
   contato: {
-    whatsapp: "11900000000",                         // DDD + número, só dígitos. TROQUE pelo número do cliente (o 55 é colocado sozinho)
-    email: "contato@suaclinica.com.br",              // E-mail de contato. TROQUE
-    instagram: "@suaclinica",                        // Perfil exibido no rodapé. TROQUE
+    whatsapp: "11900001042",                         // DDD + número, só dígitos (o 55 é colocado sozinho). Número fictício: celular não começa com 90000, então não é de ninguém. TROQUE pelo do cliente
+    email: "contato@nua.example",                     // E-mail fictício (domínio .example é reservado e não existe). TROQUE
+    instagram: "@nua.demo",                           // Perfil fictício exibido no rodapé. TROQUE
     instagramUrl: ""                                 // Link do perfil, ex.: "https://instagram.com/seuperfil". Vazio = só mostra o texto
   },
 
   endereco: [                                        // Uma linha por item
-    "Rua Exemplo, 000",
-    "Bairro, Cidade, UF"
+    "Rua das Quaresmeiras Azuis, 240, sala 12",
+    "Pinheiros, São Paulo, SP"
   ],
 
   horarios: [                                        // Uma linha por item
@@ -43,7 +43,6 @@ window.SITE = {
     agendar: "Olá! Vim pelo site da {clinica} e gostaria de agendar uma avaliação.", // seção de agendamento
     duvida: "Olá! Vim pelo site da {clinica} e tenho uma dúvida.",                // rodapé
     tratamento: "Olá! Gostaria de agendar uma avaliação para {tratamento}.",     // ficha de cada tratamento
-    avaliacao: "Olá! Quero deixar minha avaliação: {nota} de 5 ({rotulo}).",     // estrelas de avaliação
     formulario: "Olá! Meu nome é {nome}. Tenho interesse em: {interesse}. Melhor período: {periodo}. {cliente}.{mensagem}"
   },
 

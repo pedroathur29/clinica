@@ -171,8 +171,8 @@ button{font:inherit;color:inherit}
 .tlist{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(28px,3vw,48px) clamp(16px,2.4vw,36px)}
 .tlist li{width:clamp(200px,17vw,236px)}
 .trow{display:grid;justify-items:center;align-content:start;gap:6px;width:100%;padding:0;border:0;background:none;text-align:center;cursor:pointer}
-.tth{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;margin-bottom:12px;transition:border-radius .7s var(--out),box-shadow .5s}
-.trow:hover .tth,.trow:focus-visible .tth{border-radius:28%;box-shadow:var(--sh)}
+.tth{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:28px;margin-bottom:12px;transition:border-radius .7s var(--out),box-shadow .5s,transform .5s var(--out)}
+.trow:hover .tth,.trow:focus-visible .tth{border-radius:44px;box-shadow:var(--sh);transform:translateY(-4px)}
 .tn{font:400 21px/1.2 var(--sans);text-wrap:balance}
 .tm{font-size:13px;color:var(--mute)}
 .tm b{font-weight:500;margin-right:8px}
@@ -195,7 +195,7 @@ button{font:inherit;color:inherit}
  .dgrid{grid-template-columns:1fr}
  .dstick{display:none}
  .ditems li{min-height:0;padding:32px 0}
- .ditems .mimg{display:block;aspect-ratio:4/3;object-fit:cover;border-radius:32px;margin-bottom:22px}
+ .ditems .mimg{display:block;width:100%;aspect-ratio:16/9;max-height:190px;object-fit:cover;border-radius:24px;margin-bottom:18px}
 }
 
 .tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,36px);text-align:center}
@@ -350,21 +350,6 @@ html.vt-out::view-transition-group(*){animation-duration:.36s}
 }
 
 footer li a{display:inline-block;padding:9px 0}
-
-/* avaliação (PeekRating, React Bits, portado para JavaScript puro) */
-.avalie{margin-top:clamp(56px,7vw,96px);display:grid;justify-items:center;text-align:center;gap:8px}
-.avalie h3{margin:0;font:400 clamp(20px,2vw,26px)/1.3 var(--sans);text-wrap:balance}
-.pr{display:inline-flex}
-.pr-row{position:relative;display:inline-flex;align-items:flex-end;padding-top:41px;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-.pr-star{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation}
-.pr-lift{display:block;transform-origin:50% 100%;transition:transform .32s var(--out)}
-.pr-glyph{display:block;width:32px;height:32px}
-.pr-glyph svg{display:block;width:100%;height:100%;fill:transparent;stroke:var(--mute);stroke-width:1.5;stroke-linejoin:round;transition:fill .16s,stroke .16s}
-.pr-glyph[data-lit=true] svg{fill:var(--acc);stroke:var(--acc)}
-.pr-tip{position:absolute;top:0;left:0;height:26px;display:inline-flex;align-items:center;padding:0 10px;border-radius:9px;background:var(--ink);color:var(--on);font-size:13px;font-weight:500;white-space:nowrap;pointer-events:none;opacity:0;transition:transform .32s var(--out),opacity .18s}
-.pr-tip[data-show=true]{opacity:1}
-.pr[data-instant] .pr-lift,.pr[data-instant] .pr-tip,.pr[data-instant] svg{transition-duration:0s}
-.avalie .note{margin:0}
 </style>
 </head>
 <body>
@@ -472,12 +457,6 @@ footer li a{display:inline-block;padding:9px 0}
    <blockquote id="quote" aria-live="polite"></blockquote>
    <div class="qctl"><span class="meta" id="qc"></span><div><button id="qprev" type="button" aria-label="Depoimento anterior">Ant.</button><button id="qnext" type="button" aria-label="Próximo depoimento">Próx.</button></div></div>
   </div>
-  <div class="avalie">
-    <h3 id="av-t">Já passou pela NUA? Avalie a sua experiência</h3>
-    <div class="pr" id="rate" role="radiogroup" aria-labelledby="av-t"></div>
-    <p class="note" id="av-n" aria-live="polite">A nota não é salva.</p>
-    <a class="lnk" id="av-wa" target="_blank" rel="noopener" hidden>Enviar esta nota pelo WhatsApp</a>
-   </div>
   </div>
 </section>
 
@@ -593,7 +572,6 @@ setImg($('.ig .ph img'),C.sobre.foto);
 $('.drop img').src=C.sobre.selo;
 $('.principles').innerHTML=C.sobre.principios.map(p=>`<li><h3>${esc(p.titulo)}</h3><p>${esc(p.texto)}</p></li>`).join('');
 $('.ig .lead').textContent=C.sobre.texto;
-$('#av-t').textContent=`Já passou pela ${K.nome}? Avalie a sua experiência`;
 $('#wa-num').textContent=fone;
 $$('[data-cfg]').forEach(e=>e.textContent=e.dataset.cfg.split('.').reduce((o,k)=>o?.[k],C));
 $('#rodape').innerHTML=`<div><p class="fb">${esc(K.nomeCompleto)}</p><p>${esc(K.slogan)}</p></div>
@@ -621,7 +599,7 @@ if(!calm.matches){
 let cat='Todos';
 function drawT(){
  const list=T.map((t,k)=>({...t,k})).filter(t=>cat==='Todos'||t.c===cat);
- $('#tgrid').innerHTML=list.map((t,j)=>`<li style="--i:${j}"><button class="trow" data-k="${t.k}" aria-haspopup="dialog">${pic(t.th,t.a,'tth',480,480)}<span class="tn">${t.n}</span><span class="tm"><b>${t.c}</b>${min(t.d)}</span><span class="tv" aria-hidden="true">Ver ficha</span></button></li>`).join('');
+ $('#tgrid').innerHTML=list.map((t,j)=>`<li style="--i:${j}"><button class="trow" data-k="${t.k}" aria-haspopup="dialog">${pic(t.th,t.a,'tth',480,600)}<span class="tn">${t.n}</span><span class="tm"><b>${t.c}</b>${min(t.d)}</span><span class="tv" aria-hidden="true">Ver ficha</span></button></li>`).join('');
 }
 $('#tabs').innerHTML=CATS.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${c}">${c}<sup>${c==='Todos'?T.length:T.filter(t=>t.c===c).length}</sup></button>`).join('');
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;$$('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
@@ -722,54 +700,6 @@ if(!calm.matches){
  $$('main p,main summary').forEach(el=>{if(el.closest('#quote,.hero,form,details .a')||el.getBoundingClientRect().top<innerHeight)return;el.classList.add('leve','fundo');pio.observe(el)});
 }
 
-/* avaliação: port do PeekRating (React Bits). Nada é armazenado. */
-(function(){
- const root=$('#rate'),labels=['Ruim','Regular','Boa','Ótima','Excelente'],n=labels.length;
- let value=0,hover=null,pointer=null,settled=false,rect=null;
- root.innerHTML=`<div class="pr-row"><span class="pr-tip" aria-hidden="true"></span>${labels.map((l,i)=>`<button type="button" class="pr-star" role="radio" aria-label="${i+1} de ${n}, ${l}"><span class="pr-lift"><span class="pr-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.5 1.1 6.3L12 17.3l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg></span></span></button>`).join('')}</div>`;
- const row=root.firstChild,tip=row.firstChild,stars=$$('#rate .pr-star'),lifts=$$('#rate .pr-lift'),glyphs=$$('#rate .pr-glyph');
- function paint(){
-  const prev=hover!==null&&!settled,shown=prev?hover+1:value;
-  stars.forEach((b,i)=>{
-   lifts[i].style.transform=prev&&!calm.matches&&i<=hover?`translateY(${-7*Math.max(.25,1-(hover-i)*.22)}px) scale(${i===hover?1.15:1})`:'none';
-   glyphs[i].dataset.lit=i<shown;
-   b.setAttribute('aria-checked',value===i+1);
-   b.tabIndex=(value?value===i+1:i===0)?0:-1;
-  });
-  if(!prev){tip.dataset.show=false;return}
-  const fresh=tip.dataset.show!=='true';
-  if(fresh)tip.style.transition='none';
-  tip.textContent=labels[hover];
-  tip.style.transform=`translateX(calc(${row.clientWidth/n*(hover+.5)}px - 50%))`;
-  if(fresh){void tip.offsetWidth;tip.style.transition=''}
-  tip.dataset.show=true;
- }
- const setHover=i=>{if(i===hover)return;hover=i;if(i!==null)settled=false;paint()};
- function commit(next,pop){
-  value=next;settled=true;paint();
-  const g=glyphs[next-1];
-  if(pop&&g&&!calm.matches)g.animate([{transform:'scale(1)'},{transform:'scale(1.3)',offset:.35},{transform:'scale(1)'}],{duration:300,easing:'cubic-bezier(.23,1,.32,1)'});
-  const a=$('#av-wa');a.hidden=!next;
-  $('#av-n').textContent=next?`Sua nota: ${next} de ${n} (${labels[next-1]}). Ela não é salva.`:'A nota não é salva.';
-  if(next)a.href=wa(msg('avaliacao',{nota:next,rotulo:labels[next-1]}));
- }
- const at=(x,y)=>pointer!==null&&(y<rect.top-32||y>rect.bottom+32)?null:Math.min(n-1,Math.max(0,Math.floor((x-rect.left)/rect.width*n)));
- row.addEventListener('pointerdown',e=>{if(e.button||pointer!==null)return;root.removeAttribute('data-instant');try{row.setPointerCapture(e.pointerId)}catch{}pointer=e.pointerId;rect=row.getBoundingClientRect();setHover(at(e.clientX,e.clientY))});
- row.addEventListener('pointermove',e=>{if(pointer===null){if(e.pointerType!=='mouse')return;root.removeAttribute('data-instant');rect=row.getBoundingClientRect()}else if(e.pointerId!==pointer)return;setHover(at(e.clientX,e.clientY))});
- const end=e=>{if(e.pointerId!==pointer)return;pointer=null;if(e.type==='pointerup'&&hover!==null)commit(value===hover+1?0:hover+1,true);if(e.type!=='pointerup'||e.pointerType!=='mouse')setHover(null)};
- ['pointerup','pointercancel','lostpointercapture'].forEach(t=>row.addEventListener(t,end));
- row.addEventListener('pointerleave',()=>{if(pointer===null)setHover(null)});
- /* clique sem ponteiro: Enter, Espaço ou leitor de tela */
- stars.forEach((b,i)=>b.addEventListener('click',e=>{if(!e.detail){root.dataset.instant=true;hover=null;commit(value===i+1?0:i+1,false)}}));
- root.addEventListener('keydown',e=>{
-  const next={ArrowRight:value+1,ArrowUp:value+1,ArrowLeft:value-1,ArrowDown:value-1,Home:1,End:n,Backspace:0,Delete:0}[e.key];
-  if(next===undefined)return;
-  e.preventDefault();root.dataset.instant=true;hover=null;
-  commit(Math.min(n,Math.max(0,next)),false);stars[Math.max(value,1)-1].focus();
- });
- addEventListener('blur',()=>{pointer=null;setHover(null)});
- paint();
-})();
 
 /* links de WhatsApp */
 $$('.wa-link').forEach(a=>a.href=wa(msg(a.dataset.msg)));
